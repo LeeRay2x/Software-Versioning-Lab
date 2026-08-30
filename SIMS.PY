@@ -24,8 +24,16 @@ def addStudents():                                              # this for new s
     student = {}
     student["name"] = input("Please Enter Your Name: ")
     student["program"] = input("Please Enter Your Program: ")
-    student["ID"] = input("Please Enter Your Studen ID Number: ")
 
+    while True:
+        student_id = input("Please Enter Your Student ID Number: ")
+
+        # Check if id exists
+        if any(str(s["ID"]) == student_id for s in students):
+            print("That Student ID already exists. Please enter a different ID.")
+        else: 
+            student["ID"] = student_id
+            break
 
     Subject = []
     while True:
